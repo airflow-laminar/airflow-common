@@ -12,7 +12,7 @@ authors = [
 description = "Common operators and tasks for airflow"
 readme = "README.md"
 license = { text = "Apache-2.0" }
-version = "0.7.12"
+version = "0.7.13"
 requires-python = ">=3.11"
 keywords = []
 
@@ -71,7 +71,7 @@ Repository = "https://github.com/airflow-laminar/airflow-common"
 Homepage = "https://github.com/airflow-laminar/airflow-common"
 
 [tool.bumpversion]
-current_version = "0.7.12"
+current_version = "0.7.13"
 commit = true
 tag = true
 commit_args = "-s"
