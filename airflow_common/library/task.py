@@ -99,9 +99,9 @@ class LibraryOperatorBase(PythonOperator):
             return [self]
         return self._install_tasks if self.parallel else self._install_tasks[-1:]
 
-    def set_downstream(self, other, edge_modifier=None):
+    def set_downstream(self, task_or_task_list, edge_modifier=None):
         for command in self.leaves:
-            PythonOperator.set_downstream(command, other, edge_modifier=edge_modifier)
+            PythonOperator.set_downstream(command, task_or_task_list, edge_modifier=edge_modifier)
 
 
 class InstallLibraryOperator(LibraryOperatorBase):
