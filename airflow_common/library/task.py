@@ -99,7 +99,13 @@ class LibraryOperatorBase(PythonOperator):
             return [self]
         return self._install_tasks if self.parallel else self._install_tasks[-1:]
 
-    def set_downstream(self, task_or_task_list, edge_modifier=None):
+    def set_downstream(self, task_or_task_list=None, edge_modifier=None, *, other=None):
+        if task_or_task_list is None:
+            task_or_task_list = other
+        elif other is not None:
+            raise TypeError("Specify only one of task_or_task_list and other")
+        if task_or_task_list is None:
+            raise TypeError("Specify a downstream task or task list")
         for command in self.leaves:
             PythonOperator.set_downstream(command, task_or_task_list, edge_modifier=edge_modifier)
 
