@@ -71,7 +71,7 @@ def test_upstream_dependencies(library_graph, wiring):
     assert install.upstream_task_ids == ({"before", "another"} if wiring == "list" else {"before"})
 
 
-@pytest.mark.parametrize("wiring", ["shift", "reverse_shift", "setter", "list"])
+@pytest.mark.parametrize("wiring", ["shift", "reverse_shift", "setter", "keyword", "legacy_keyword", "list"])
 def test_downstream_dependencies(library_graph, wiring):
     dag, install, _, leaves = library_graph
     after = EmptyOperator(task_id="after", dag=dag)
@@ -81,6 +81,10 @@ def test_downstream_dependencies(library_graph, wiring):
         assert after << install is install
     elif wiring == "setter":
         install.set_downstream(after)
+    elif wiring == "keyword":
+        install.set_downstream(task_or_task_list=after)
+    elif wiring == "legacy_keyword":
+        install.set_downstream(other=after)
     else:
         another = EmptyOperator(task_id="another", dag=dag)
         assert [after, another] << install is install
