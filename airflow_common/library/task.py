@@ -55,7 +55,7 @@ class LibraryOperatorBase(PythonOperator):
         super().__init__(
             task_id=f"{task_id}-info",
             python_callable=lambda: print("\n".join(info)),
-            dag=kwargs.get("dag", None),
+            dag=kwargs.get("dag"),
         )
 
         # Setup deps
